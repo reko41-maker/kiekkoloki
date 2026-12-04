@@ -351,9 +351,9 @@ def fi_about():
 <section class="hero"><div class="wrap split">
   <div>
     <h1>Pelaajalta pelaajille</h1>
-    <p class="lead">Olen Reko, Kiekkolokin perustaja. Olen pelannut kiekkoa Kokkolassa, Jyväskylässä ja ammattilaisena Saksassa. Saksassa näin, miten päivittäinen seuranta auttaa huomaamaan väsymyksen ajoissa. Suomesta se puuttui.</p><!-- EDIT -->
+    <p class="lead">Olen Reko Pohjamo, Kiekkolokin perustaja. Olen pelannut kiekkoa Kokkolassa, Jyväskylässä ja ammattilaisena Saksassa. Saksassa näin, miten päivittäinen seuranta auttaa huomaamaan väsymyksen ajoissa. Suomesta se puuttui.</p><!-- EDIT -->
   </div>
-  <div class="portrait" role="img" aria-label="Reko"><img src="assets/puck-white.png" alt=""></div><!-- EDIT: replace with Reko's photo -->
+  <div class="portrait"><img src="assets/reko.jpg" alt="Reko Pohjamo" width="960" height="1200"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -515,7 +515,7 @@ def fi_privacy():
   <p class="small muted">Päivitetty 4.12.2026. Luonnos, tarkistetaan ennen julkaisua.</p><!-- EDIT -->
 
   <h2>Rekisterinpitäjä</h2>
-  <p>Kiekkoloki / Reko [sukunimi]<br>Sähköposti: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a></p><!-- EDIT: full name; business ID once the toiminimi exists -->
+  <p>Kiekkoloki / Reko Pohjamo<br>Sähköposti: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a></p><!-- EDIT: add business ID once the toiminimi exists -->
 
   <h2>Mitä tietoja keräämme</h2>
   <ul>
@@ -680,9 +680,9 @@ def en_about():
 <section class="hero"><div class="wrap split">
   <div>
     <h1>From a player, for players</h1>
-    <p class="lead">I'm Reko, the founder of Kiekkoloki. I have played hockey in Kokkola, Jyväskylä and as a professional in Germany. In Germany I saw how daily monitoring helps catch fatigue early. Finland didn't have it.</p>
+    <p class="lead">I'm Reko Pohjamo, the founder of Kiekkoloki. I have played hockey in Kokkola, Jyväskylä and as a professional in Germany. In Germany I saw how daily monitoring helps catch fatigue early. Finland didn't have it.</p>
   </div>
-  <div class="portrait" role="img" aria-label="Reko"><img src="../assets/puck-white.png" alt=""></div>
+  <div class="portrait"><img src="../assets/reko.jpg" alt="Reko Pohjamo" width="960" height="1200"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -790,7 +790,7 @@ def en_privacy():
   <p class="small muted">Updated 4 December 2026. Draft, to be reviewed before launch.</p>
 
   <h2>Controller</h2>
-  <p>Kiekkoloki / Reko [surname]<br>Email: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a></p>
+  <p>Kiekkoloki / Reko Pohjamo<br>Email: <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a></p>
 
   <h2>What we collect</h2>
   <ul>
@@ -826,7 +826,7 @@ SITE = {
     "fi": {
         "home": ("Etusivu", "Kiekkoloki on juniorikiekkojoukkueiden päivittäinen kuormitus- ja hyvinvointiseuranta. Kaksi minuuttia pelaajalle, viikkoyhteenveto valmentajalle.", fi_home),
         "service": ("Palvelu", "Miten Kiekkoloki toimii: päivän kuusi kysymystä, viikkoyhteenveto ja huomioitavat pelaajat.", fi_service),
-        "about": ("Meistä", "Kiekkolokin tarina ja perustaja Reko: Hermes, Diskos ja ammattilaisvuodet Saksassa.", fi_about),
+        "about": ("Meistä", "Kiekkolokin tarina ja perustaja Reko Pohjamo: Hermes, Diskos ja ammattilaisvuodet Saksassa.", fi_about),
         "pricing": ("Hinnat", "Kiekkolokin hinta: 290 € joukkue / kausi, perustajahinta 190 € kymmenelle ensimmäiselle joukkueelle.", fi_pricing),
         "pilot": ("Pilotti & yhteystiedot", "Ilmoita joukkueesi Kiekkolokin maksuttomaan kevään 2027 pilottiin.", fi_pilot),
         "privacy": ("Tietosuoja", "Kiekkolokin tietosuojaseloste.", fi_privacy),
@@ -834,7 +834,7 @@ SITE = {
     "en": {
         "home": ("Home", "Kiekkoloki is daily load and wellbeing monitoring for junior hockey teams. Two minutes per player, one weekly summary for the coach.", en_home),
         "service": ("Service", "How Kiekkoloki works: six daily questions, a weekly summary and flagged players.", en_service),
-        "about": ("About", "The story behind Kiekkoloki and its founder Reko.", en_about),
+        "about": ("About", "The story behind Kiekkoloki and its founder Reko Pohjamo.", en_about),
         "pricing": ("Pricing", "Kiekkoloki pricing: €290 per team per season, founding price €190 for the first ten teams.", en_pricing),
         "pilot": ("Pilot & contact", "Sign up your team for Kiekkoloki's free spring 2027 pilot.", en_pilot),
         "privacy": ("Privacy", "Kiekkoloki privacy notice.", en_privacy),

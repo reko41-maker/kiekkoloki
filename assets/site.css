@@ -165,8 +165,8 @@ table.data tr:last-child td{border-bottom:0}
 .stop .place{font-weight:750;color:var(--navy-ink);font-size:18px;letter-spacing:-.01em}
 .stop .when{font-size:14px;color:var(--muted);margin-bottom:6px}
 .stop p{font-size:15px;margin:0}
-.portrait{aspect-ratio:1/1;max-width:400px;width:100%;justify-self:end;border-radius:var(--radius);background:var(--navy);display:grid;place-items:center;overflow:hidden}
-.portrait img{width:50%;opacity:.95}
+.portrait{aspect-ratio:4/5;max-width:420px;width:100%;justify-self:end;border-radius:var(--radius);background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover}
 .quote{font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--navy-ink);font-weight:600;letter-spacing:-.01em;margin:0}
 
 /* Pricing */
