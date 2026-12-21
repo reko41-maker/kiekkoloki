@@ -1,4 +1,4 @@
-// Kiekkoloki site script: mobile menu + form handling.
+// Kiekkoloki site script: mobile menu, photo lightbox + form handling.
 // Forms post JSON to FORM_ENDPOINT. Until a backend exists it stays empty,
 // and the form shows a notice plus a ready-made email instead of pretending to send.
 {
@@ -11,6 +11,31 @@
       const open = links.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+  }
+
+
+  // Photo lightbox (about page). Links work as plain image links without JS.
+  const shots = document.querySelectorAll("a.shot");
+  if (shots.length && window.HTMLDialogElement) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", document.documentElement.lang === "en" ? "Close" : "Sulje");
+    const img = document.createElement("img");
+    const cap = document.createElement("p");
+    dlg.append(close, img, cap);
+    document.body.append(dlg);
+    close.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    shots.forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      img.src = a.href;
+      img.alt = a.querySelector("img").alt;
+      cap.textContent = a.dataset.caption || "";
+      dlg.showModal();
+    }));
   }
 
   const lang = document.documentElement.lang === "en" ? "en" : "fi";

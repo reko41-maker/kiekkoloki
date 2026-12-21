@@ -146,14 +146,14 @@ def page(lang, key, title, description, body):
 
 def demo(lang):
     if lang == "fi":
-        t = dict(hi="Huomenta, P07", sub="Päivän kirjaus · kysymys 4/6", q=[("Unen laatu", 4), ("Väsymys", 2), ("Lihaskipu", 3), ("Mieliala", 4)],
+        t = dict(hi="Iltaa, P07", sub="Päivän kirjaus · kysymys 4/6", q=[("Unen laatu", 4), ("Väsymys", 2), ("Lihaskipu", 3), ("Mieliala", 4)],
                  next="Seuraava", head="Viikkoyhteenveto", meta="U18 · viikko 6",
                  k=[("92 %", "kirjauksista tehty"), ("6,8 h", "unta keskimäärin"), ("3", "pelaajaa huomioitavaksi")],
                  rows=[("P12", "red", "Uni alle 6 h kolmena yönä, kuorma +40 %"), ("P07", "amber", "Lihaskipu noussut kolme päivää"),
                        ("P21", "amber", "Kaksi kirjausta puuttuu"), ("P03", "green", "Palautunut hyvin")],
                  note="Esimerkkinäkymä. Valmentaja näkee nimet omalla laitteellaan, Kiekkoloki näkee vain pelaajanumerot.")
     else:
-        t = dict(hi="Morning, P07", sub="Daily check-in · question 4/6", q=[("Sleep quality", 4), ("Fatigue", 2), ("Soreness", 3), ("Mood", 4)],
+        t = dict(hi="Evening, P07", sub="Daily check-in · question 4/6", q=[("Sleep quality", 4), ("Fatigue", 2), ("Soreness", 3), ("Mood", 4)],
                  next="Next", head="Weekly summary", meta="U18 · week 6",
                  k=[("92%", "check-ins done"), ("6.8 h", "average sleep"), ("3", "players to look at")],
                  rows=[("P12", "red", "Under 6 h sleep three nights, load +40%"), ("P07", "amber", "Soreness rising for three days"),
@@ -167,7 +167,7 @@ def demo(lang):
     rs = "".join(f'<li><span class="flag flag-{c}" aria-label="{c}"></span><span class="code">{code}</span><span class="why">{why}</span></li>' for code, c, why in t["rows"])
     return f"""<div class="demo" aria-label="{t['head']}">
   <div class="phone"><div class="screen">
-    <div class="status"><span>7:32</span><span>app.kiekkoloki.fi</span></div>
+    <div class="status"><span>20:34</span><span>app.kiekkoloki.fi</span></div>
     <h4>{t['hi']}</h4><div class="sub">{t['sub']}</div>
     {qs}
     <div class="progress"><i></i></div>
@@ -225,7 +225,7 @@ def fi_home():
   <div>
     <span class="pill"><span class="dot"></span>Pilotti keväällä 2027</span>
     <h1>Pelaajan päivä kahdessa minuutissa.</h1>
-    <p class="lead">Kiekkoloki on juniorikiekkojoukkueiden päivittäinen kuormitus- ja hyvinvointiseuranta. Pelaajat vastaavat aamulla puhelimella kuuteen kysymykseen. Valmentaja näkee viikon yhteenvedosta, kuka tarvitsee huomiota, ennen kuin se näkyy jäällä.</p><!-- EDIT -->
+    <p class="lead">Kiekkoloki on juniorikiekkojoukkueiden päivittäinen kuormitus- ja hyvinvointiseuranta. Pelaajat vastaavat illalla puhelimella kuuteen kysymykseen. Valmentaja näkee viikon yhteenvedosta, kuka tarvitsee huomiota, ennen kuin se näkyy jäällä.</p><!-- EDIT -->
     <div class="btns">
       <a class="btn btn-primary" href="{L['pilot']}">Liity kevään pilottiin</a>
       <a class="btn btn-ghost" href="{L['service']}">Näin se toimii</a>
@@ -247,7 +247,7 @@ def fi_home():
 <section class="band ice"><div class="wrap">
   <div class="section-head"><h2>Kolme vaihetta, joka päivä</h2><p class="lead">Ei sovelluskauppaa, ei laitteita. Toimii puhelimen selaimessa.</p></div>
   {features([
-    ("phone", "Pelaaja kirjaa", "Aamulla kuusi kysymystä: uni, väsymys, lihaskipu, mieliala ja eilisen harjoituksen rasitus. Aikaa menee alle kaksi minuuttia."),
+    ("phone", "Pelaaja kirjaa", "Illalla kuusi kysymystä: uni, väsymys, lihaskipu, mieliala ja päivän harjoituksen rasitus. Aikaa menee alle kaksi minuuttia."),
     ("chart", "Kiekkoloki vertaa", "Jokaista pelaajaa verrataan hänen omaan tavalliseen tasoonsa, ei joukkueen keskiarvoon. Näin pienetkin muutokset näkyvät."),
     ("flag", "Valmentaja reagoi", "Maanantaiaamuna valmentaja saa joukkueen viikkoyhteenvedon, jossa huomioitavat pelaajat on nostettu esiin syineen."),
   ])}
@@ -270,7 +270,7 @@ def fi_home():
   <div class="section-head"><h2>Tehty juniorijoukkueen arkeen</h2></div>
   {features([
     ("team", "Joukkue päättää säännöt", "Kirjausaste näkyy listana. Joukkue sopii itse, mitä unohtuneesta kirjauksesta seuraa, samaan tapaan kuin myöhästymisistä."),
-    ("clock", "Muistutus aamulla", "Pelaaja saa muistutuksen joukkueen valitsemaan aikaan. Kirjaus lasketaan tehdyksi, kun se on valmis ennen puoltapäivää."),
+    ("clock", "Muistutus illalla", "Pelaaja saa muistutuksen joukkueen valitsemaan aikaan, oletuksena 20.30. Kirjaus lasketaan tehdyksi, kun se on valmis ennen puoltayötä."),  # EDIT: check deadline
     ("lock", "Ei diagnooseja", "Kiekkoloki ei ole lääkinnällinen laite. Se kertoo, kenen kanssa kannattaa jutella, ja päätökset jäävät valmentajalle."),
   ])}
 </div></section>
@@ -285,7 +285,7 @@ def fi_service():
         ("Väsymys", "1–5", "Kuinka väsynyt olet nyt?"),
         ("Lihaskipu", "1–5", "Kuinka kipeät lihakset ovat?"),
         ("Mieliala ja stressi", "1–5", "Miltä koulu, kotielämä ja jaksaminen tuntuvat?"),
-        ("Eilisen rasitus", "1–10 × minuutit", "Kuinka raskas eilinen harjoitus tai peli oli? Kesto tulee joukkueen kalenterista."),
+        ("Päivän rasitus", "1–10 × minuutit", "Kuinka raskas tämän päivän harjoitus tai peli oli? Kesto tulee joukkueen kalenterista."),
     ]  # EDIT: final wording of daily questions
     table = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     flags = [
@@ -300,7 +300,7 @@ def fi_service():
 <section class="hero"><div class="wrap">
   <div class="section-head" style="margin-bottom:0">
     <h1>Mitä Kiekkoloki tekee</h1>
-    <p class="lead">Kiekkoloki kerää joka aamu kahden minuutin tiedot jokaiselta pelaajalta ja muuttaa ne valmentajalle selkeäksi viikkoyhteenvedoksi. Tavoite on yksinkertainen: huomata väsymys, ylikuorma ja jaksamisen ongelmat ajoissa.</p>
+    <p class="lead">Kiekkoloki kerää joka ilta kahdessa minuutissa tiedot jokaiselta pelaajalta ja muuttaa ne valmentajalle selkeäksi yhteenvedoksi. Tavoite on yksinkertainen: huomata väsymys, ylikuorma ja jaksamisen ongelmat ajoissa.</p>
   </div>
 </div></section>
 
@@ -310,7 +310,7 @@ def fi_service():
     <p class="muted">Kiekkoloki toimii osoitteessa app.kiekkoloki.fi. Pelaaja lisää sen puhelimen kotinäytölle kerran, ja sen jälkeen se toimii kuin sovellus.</p>
   </div>
   <div class="steps">
-    <div class="card step"><div class="num">Joka<br>aamu</div><div><h3>Pelaaja kirjaa</h3><p>Muistutus tulee joukkueen valitsemaan aikaan, oletuksena 7.30. Kuusi kysymystä, alle kaksi minuuttia.</p></div></div>
+    <div class="card step"><div class="num">Joka<br>ilta</div><div><h3>Pelaaja kirjaa</h3><p>Muistutus tulee joukkueen valitsemaan aikaan, oletuksena 20.30. Kuusi kysymystä, joihin menee alle kaksi minuuttia.</p></div></div>
     <div class="card step"><div class="num">Joka<br>päivä</div><div><h3>Valmentaja näkee kirjausasteen</h3><p>Lista näyttää, kuka on kirjannut ja kuka ei. Joukkue sopii itse, mitä puuttuvasta kirjauksesta seuraa.</p></div></div>
     <div class="card step"><div class="num">Ma<br>8.00</div><div><h3>Viikkoyhteenveto</h3><p>Joukkueen trendit ja huomioitavat pelaajat syineen. Kuukauden yhteenveto tulee kuun ensimmäisenä päivänä.</p></div></div>
   </div>
@@ -323,8 +323,8 @@ def fi_service():
 
 <section class="band"><div class="wrap split">
   <div>
-    <h2>Milloin pelaaja nostetaan esiin</h2>
-    <p class="muted">Vihreä, keltainen ja punainen tarkoittavat Kiekkolokissa aina samaa. Oletussäännöt ovat alla, ja jokainen joukkue voi säätää niitä.</p>
+    <h2>Milloin pelaaja nostetaan esille</h2>
+    <p class="muted">Vihreä, keltainen ja punainen tarkoittavat Kiekkolokissa aina samaa. Vihreä on hyvä, keltainen on seuraa ja punainen on huomio. Oletussäännöt ovat vieressä, ja jokainen joukkue voi säätää niitä.</p>
     <p class="small muted">Kiekkoloki ei tee diagnooseja eikä ole lääkinnällinen laite. Se kertoo, kenen kanssa kannattaa jutella.</p>
   </div>
   <div class="card summary"><ul class="rows">{fl}</ul></div>
@@ -346,32 +346,55 @@ def fi_service():
 """
 
 
+def shots(lang, items):
+    """Clickable career photos under a timeline stop. items: (file stem, caption)."""
+    pre = "" if lang == "fi" else "../"
+    who = "Reko Pohjamo"
+    items = [(n, c.replace(" 20", "\u00a020").replace("–", "–\u2060")) for n, c in items]  # keep the season on one line
+    out = "".join(
+        f'<a class="shot" href="{pre}assets/ura/{n}-iso.jpg" data-caption="{c}">'
+        f'<img src="{pre}assets/ura/{n}.jpg" alt="{who}, {c}" width="600" height="800" loading="lazy"><span>{c}</span></a>'
+        for n, c in items)
+    return f'<div class="shots">{out}</div>'
+
+
 def fi_about():
     return f"""
 <section class="hero"><div class="wrap split">
   <div>
     <h1>Pelaajalta pelaajille</h1>
-    <p class="lead">Olen Reko Pohjamo, Kiekkolokin perustaja. Olen pelannut kiekkoa Kokkolassa, Jyväskylässä ja ammattilaisena Saksassa. Saksassa näin, miten päivittäinen seuranta auttaa huomaamaan väsymyksen ajoissa. Suomesta se puuttui.</p><!-- EDIT -->
+    <p class="lead">Olen Reko Pohjamo, entinen ammattijääkiekkoilija ja Kiekkolokin perustaja. Urani aikana pelasin jääkiekkoa Suomessa, Itävallassa ja Saksassa. Saksassa pelatessa huomasin, miten päivittäistä seurantaa hyödynnettiin pelaajien väsymyksen seurannassa ja rasitusvammojen ennaltaehkäisyssä. Kiekkolokin avulla haluan tuoda samanlaisen seurannan osaksi suomalaisten juniorijoukkueiden arkea ja edistää suomalaista pelaajakehitystä.</p>
   </div>
   <div class="portrait"><img src="assets/reko.jpg" alt="Reko Pohjamo" width="960" height="1200"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="section-head"><h2>Tie tähän</h2></div>
-  <div class="timeline">
-    <div class="stop"><div class="when">Juniorivuodet</div><div class="place">Kokkola</div><p>Kokkolan Hermes, U18 ja U20.</p></div>
-    <div class="stop"><div class="when">Juniorivuodet</div><div class="place">Jyväskylä</div><p>Diskos, U20.</p></div>
-    <div class="stop"><div class="when">2025–2027</div><div class="place">Saksa</div><p>Kaksi kautta ammattilaisena. Päivittäinen kuormitus- ja hyvinvointiseuranta osa joukkueen arkea.</p></div>
-    <div class="stop now"><div class="when">Kesästä 2027</div><div class="place">Helsinki</div><p>Kiekkoloki ja liiketoiminta-analytiikan maisteriopinnot Aalto-yliopistossa.</p></div>
-  </div><!-- EDIT: check seasons and wording -->
+  <div class="section-head"><h2>Tie tähän</h2><p class="lead">Napauta kuvaa, niin näet sen isompana.</p></div>
+  <div class="tl-group">
+    <h3 class="tl-label">Jääkiekko</h3>
+    <div class="timeline cols-3">
+      <div class="stop"><div class="when">2019–2025</div><div class="place">Juniorivuodet kilpatasolla</div><p>U16–U20 Itävallassa, Suomessa ja Saksassa.</p>
+        {shots('fi', [("2023-24", "Kausi 2023–24"), ("2024-25", "Pudotuspelit 2024–25")])}</div>
+      <div class="stop"><div class="when">2025–2027</div><div class="place">Ammattivuodet</div><p>Ammattilaisena Saksassa. Päivittäinen rasitusseuranta oli osa joukkueen arkea.</p>
+        {shots('fi', [("2025-26", "Kausi 2025–26"), ("2026-27", "Harjoituskausi 2026–27")])}</div>
+      <div class="stop now"><div class="when">2027–</div><div class="place">Kiekkoloki</div><p>Suomalaisen pelaajakehityksen edistäminen päivittäisen rasitusseurannan avulla.</p></div>
+    </div>
+  </div>
+  <div class="tl-group">
+    <h3 class="tl-label">Koulutus</h3>
+    <div class="timeline cols-2">
+      <div class="stop"><div class="when">2023–2026</div><div class="place">Tradenomi, data-analytiikka</div><p>Opiskelin data-analytiikkaa Kaakkois-Suomen ammattikorkeakoulussa (Xamk) kilpa- ja ammattijääkiekon ohella.</p></div>
+      <div class="stop now"><div class="when">2026–</div><div class="place">KTM, Business Analytics</div><p>Opiskelen parhaillaan Aalto-yliopistossa Business Analytics -maisteriohjelmassa, jossa syvennyn analytiikan käyttömahdollisuuksiin.</p></div>
+    </div>
+  </div>
 </div></section>
 
 <section class="band ice"><div class="wrap split">
-  <p class="quote">”Suomessa harjoitellaan todella hyvin. Mutta kukaan ei kysynyt minulta junioreissa joka aamu, miten nukuin tai miltä kroppa tuntuu. Saksassa kysyttiin, ja se muutti tavan, jolla valmentajat puhuivat kanssani.”</p><!-- EDIT: Reko's own words -->
+  <p class="quote">”Suomessa korkea harjoittelumäärä ja harjoitusten laatu ovat tuoneet jääkiekossa menestystä. Mutta harvoin pysähdytään miettimään, onko treenimäärä kohtuullinen vai uhkaako rasitusvamma tai uupumus jo kulman takana. Keski-Euroopassa seuranta on yleistä, ja sen avulla minimoidaan turhat rasitusvammat ja niihin liittyvät pitkät poissaolot.”</p>
   <div>
     <h2>Miksi Kiekkoloki</h2>
-    <p>Seurantaa on olemassa, mutta se on rakennettu ammattilaisjoukkueille, joilla on fysiikkavalmentajat ja budjetti. Juniorijoukkueessa valmentaja tekee kaiken muun ohella, ja pelaajat ovat 15–20-vuotiaita koululaisia.</p>
-    <p>Siksi Kiekkoloki on kevyt: kaksi minuuttia pelaajalle, yksi yhteenveto valmentajalle viikossa, ja hinta, joka mahtuu seuran budjettiin.</p>
+    <p>Seurantajärjestelmiä on jo olemassa, mutta ne on suunnattu joukkueille, joilla on päätoiminen fysiikkavalmentaja ja suuri budjetti. Juniorijoukkueissa ei usein ole päätoimisia valmentajia eikä suurta budjettia, joten valmentajilla ei ole aikaa tarkkailla kaikkea itse eikä resursseja ulkoistaa tätä.</p>
+    <p>Kiekkoloki tarjoaa tähän kevyen ratkaisun: kaksi minuuttia päivässä pelaajalle, yksi yhteenveto valmentajalle viikossa ja hinta, joka mahtuu junioriseuran budjettiin.</p>
   </div>
 </div></section>
 
@@ -391,7 +414,7 @@ def fi_pricing():
     L = PAGES["fi"]
     inc = "".join(f"<li>{x}</li>" for x in [
         "Enintään 25 pelaajaa", "Päivittäiset kirjaukset ja muistutukset", "Viikko- ja kuukausiyhteenvedot",
-        "Valmentaja ja enintään 3 muuta taustahenkilöä", "Tuki suomeksi"])
+        "Valmentaja ja enintään 3 muuta taustahenkilöä", "Tuki suomeksi ja englanniksi"])
     return f"""
 <section class="hero"><div class="wrap">
   <div class="section-head" style="margin-bottom:36px">
@@ -499,7 +522,7 @@ def fi_pilot():
       {contact_form('fi')}
       <ul class="contact-list" style="margin-top:20px">
         <li><b>Sähköposti</b><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><b>Sijainti</b>Helsinki, toimitaan koko Suomessa</li>
+        <li><b>Sijainti</b>Helsinki</li>
       </ul>
     </div>
   </div>
@@ -556,7 +579,7 @@ def en_home():
   <div>
     <span class="pill"><span class="dot"></span>Pilot in spring 2027</span>
     <h1>A player's day in two minutes.</h1>
-    <p class="lead">Kiekkoloki is daily load and wellbeing monitoring for junior hockey teams. Players answer six questions on their phone each morning. The coach's weekly summary shows who needs attention before it shows on the ice.</p>
+    <p class="lead">Kiekkoloki is daily load and wellbeing monitoring for junior hockey teams. Players answer six questions on their phone each evening. The coach's weekly summary shows who needs attention before it shows on the ice.</p>
     <div class="btns">
       <a class="btn btn-primary" href="{L['pilot']}">Join the spring pilot</a>
       <a class="btn btn-ghost" href="{L['service']}">How it works</a>
@@ -576,7 +599,7 @@ def en_home():
 <section class="band ice"><div class="wrap">
   <div class="section-head"><h2>Three steps, every day</h2><p class="lead">No app store, no devices. It runs in the phone's browser.</p></div>
   {features([
-    ("phone", "The player checks in", "Six questions each morning: sleep, fatigue, soreness, mood and yesterday's training load. It takes under two minutes."),
+    ("phone", "The player checks in", "Six questions each evening: sleep, fatigue, soreness, mood and the day's training load. It takes under two minutes."),
     ("chart", "Kiekkoloki compares", "Each player is compared with their own normal level, not the team average, so small changes stand out."),
     ("flag", "The coach acts", "Every Monday morning the coach gets a weekly team summary that lists the players to look at, with the reason."),
   ])}
@@ -599,7 +622,7 @@ def en_home():
   <div class="section-head"><h2>Built for a junior team's routine</h2></div>
   {features([
     ("team", "The team sets the rules", "Check-in compliance is shown as a list. The team agrees what a missed check-in means, just like being late."),
-    ("clock", "A morning reminder", "Players get a reminder at the time the team picks. A check-in counts when it is done before noon."),
+    ("clock", "An evening reminder", "Players get a reminder at the time the team picks, 20:30 by default. A check-in counts when it is done before midnight."),
     ("lock", "No diagnoses", "Kiekkoloki is not a medical device. It tells you who to talk to; decisions stay with the coach."),
   ])}
 </div></section>
@@ -614,7 +637,7 @@ def en_service():
         ("Fatigue", "1–5", "How tired are you right now?"),
         ("Muscle soreness", "1–5", "How sore are your muscles?"),
         ("Mood and stress", "1–5", "How do school, home and energy feel?"),
-        ("Yesterday's load", "1–10 × minutes", "How hard was yesterday's practice or game? Duration comes from the team calendar."),
+        ("Today's load", "1–10 × minutes", "How hard was today's practice or game? Duration comes from the team calendar."),
     ]
     table = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
     flags = [
@@ -629,7 +652,7 @@ def en_service():
 <section class="hero"><div class="wrap">
   <div class="section-head" style="margin-bottom:0">
     <h1>What Kiekkoloki does</h1>
-    <p class="lead">Every morning Kiekkoloki collects two minutes of data from each player and turns it into a clear weekly summary for the coach. The goal is simple: catch fatigue, overload and wellbeing problems early.</p>
+    <p class="lead">Every evening Kiekkoloki collects two minutes of data from each player and turns it into a clear summary for the coach. The goal is simple: catch fatigue, overload and wellbeing problems early.</p>
   </div>
 </div></section>
 
@@ -639,7 +662,7 @@ def en_service():
     <p class="muted">Kiekkoloki runs at app.kiekkoloki.fi. A player adds it to the phone's home screen once, and from then on it works like an app.</p>
   </div>
   <div class="steps">
-    <div class="card step"><div class="num">Every<br>morning</div><div><h3>The player checks in</h3><p>A reminder arrives at the team's chosen time, 7:30 by default. Six questions, under two minutes.</p></div></div>
+    <div class="card step"><div class="num">Every<br>evening</div><div><h3>The player checks in</h3><p>A reminder arrives at the team's chosen time, 20:30 by default. Six questions, under two minutes.</p></div></div>
     <div class="card step"><div class="num">Every<br>day</div><div><h3>The coach sees compliance</h3><p>A list shows who has checked in and who hasn't. The team decides what a missed check-in means.</p></div></div>
     <div class="card step"><div class="num">Mon<br>8:00</div><div><h3>Weekly summary</h3><p>Team trends and the players to look at, with reasons. A monthly summary arrives on the 1st.</p></div></div>
   </div>
@@ -653,7 +676,7 @@ def en_service():
 <section class="band"><div class="wrap split">
   <div>
     <h2>When a player is flagged</h2>
-    <p class="muted">Green, amber and red always mean the same thing in Kiekkoloki. The default rules are below, and every team can adjust them.</p>
+    <p class="muted">Green, amber and red always mean the same thing in Kiekkoloki. Green is good, amber means keep an eye on it, and red means act. The default rules are alongside, and every team can adjust them.</p>
     <p class="small muted">Kiekkoloki does not diagnose and is not a medical device. It tells you who to talk to.</p>
   </div>
   <div class="card summary"><ul class="rows">{fl}</ul></div>
@@ -680,27 +703,38 @@ def en_about():
 <section class="hero"><div class="wrap split">
   <div>
     <h1>From a player, for players</h1>
-    <p class="lead">I'm Reko Pohjamo, the founder of Kiekkoloki. I have played hockey in Kokkola, Jyväskylä and as a professional in Germany. In Germany I saw how daily monitoring helps catch fatigue early. Finland didn't have it.</p>
+    <p class="lead">I'm Reko Pohjamo, a former professional hockey player and the founder of Kiekkoloki. During my career I played in Finland, Austria and Germany. Playing in Germany, I saw how daily monitoring was used to track player fatigue and to prevent overuse injuries. With Kiekkoloki I want to make the same kind of monitoring part of everyday life in Finnish junior teams and support Finnish player development.</p>
   </div>
   <div class="portrait"><img src="../assets/reko.jpg" alt="Reko Pohjamo" width="960" height="1200"></div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="section-head"><h2>How I got here</h2></div>
-  <div class="timeline">
-    <div class="stop"><div class="when">Junior years</div><div class="place">Kokkola</div><p>Kokkolan Hermes, U18 and U20.</p></div>
-    <div class="stop"><div class="when">Junior years</div><div class="place">Jyväskylä</div><p>Diskos, U20.</p></div>
-    <div class="stop"><div class="when">2025–2027</div><div class="place">Germany</div><p>Two seasons as a professional. Daily load and wellbeing monitoring was part of team life.</p></div>
-    <div class="stop now"><div class="when">From summer 2027</div><div class="place">Helsinki</div><p>Kiekkoloki and an MSc in business analytics at Aalto University.</p></div>
+  <div class="section-head"><h2>How I got here</h2><p class="lead">Tap a photo to see it larger.</p></div>
+  <div class="tl-group">
+    <h3 class="tl-label">Hockey</h3>
+    <div class="timeline cols-3">
+      <div class="stop"><div class="when">2019–2025</div><div class="place">Competitive junior years</div><p>U16–U20 in Austria, Finland and Germany.</p>
+        {shots('en', [("2023-24", "Season 2023–24"), ("2024-25", "Playoffs 2024–25")])}</div>
+      <div class="stop"><div class="when">2025–2027</div><div class="place">Professional years</div><p>Professional in Germany. Daily load monitoring was part of team life.</p>
+        {shots('en', [("2025-26", "Season 2025–26"), ("2026-27", "Preseason 2026–27")])}</div>
+      <div class="stop now"><div class="when">2027–</div><div class="place">Kiekkoloki</div><p>Supporting Finnish player development through daily load monitoring.</p></div>
+    </div>
+  </div>
+  <div class="tl-group">
+    <h3 class="tl-label">Education</h3>
+    <div class="timeline cols-2">
+      <div class="stop"><div class="when">2023–2026</div><div class="place">BBA, data analytics</div><p>Studied data analytics at South-Eastern Finland University of Applied Sciences (Xamk) alongside competitive and professional hockey.</p></div>
+      <div class="stop now"><div class="when">2026–</div><div class="place">MSc, Business Analytics</div><p>Currently studying in the Business Analytics master's programme at Aalto University, focusing on how analytics can be put to use.</p></div>
+    </div>
   </div>
 </div></section>
 
 <section class="band ice"><div class="wrap split">
-  <p class="quote">"Finland trains really well. But as a junior nobody asked me every morning how I slept or how my body felt. In Germany they did, and it changed how coaches talked to me."</p>
+  <p class="quote">"In Finland, high training volume and quality have brought success in hockey. But we rarely stop to ask whether the training load is reasonable, or whether an overuse injury or burnout is already around the corner. In Central Europe monitoring is common, and it is used to minimise needless overuse injuries and the long absences that come with them."</p>
   <div>
     <h2>Why Kiekkoloki</h2>
-    <p>Monitoring tools exist, but they are built for pro teams with S&amp;C staff and budgets. In a junior team the coach does everything else too, and the players are 15 to 20-year-old students.</p>
-    <p>So Kiekkoloki is light: two minutes per player, one summary a week for the coach, and a price that fits a club budget.</p>
+    <p>Monitoring systems already exist, but they are aimed at teams with a full-time S&amp;C coach and a big budget. Junior teams often have neither, so coaches have no time to watch everything themselves and no resources to outsource it.</p>
+    <p>Kiekkoloki offers a light solution: two minutes a day per player, one summary a week for the coach, and a price that fits a junior club's budget.</p>
   </div>
 </div></section>
 
@@ -774,7 +808,7 @@ def en_pilot():
       {contact_form('en')}
       <ul class="contact-list" style="margin-top:20px">
         <li><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><b>Location</b>Helsinki, working across Finland</li>
+        <li><b>Location</b>Helsinki</li>
       </ul>
     </div>
   </div>
@@ -826,7 +860,7 @@ SITE = {
     "fi": {
         "home": ("Etusivu", "Kiekkoloki on juniorikiekkojoukkueiden päivittäinen kuormitus- ja hyvinvointiseuranta. Kaksi minuuttia pelaajalle, viikkoyhteenveto valmentajalle.", fi_home),
         "service": ("Palvelu", "Miten Kiekkoloki toimii: päivän kuusi kysymystä, viikkoyhteenveto ja huomioitavat pelaajat.", fi_service),
-        "about": ("Meistä", "Kiekkolokin tarina ja perustaja Reko Pohjamo: Hermes, Diskos ja ammattilaisvuodet Saksassa.", fi_about),
+        "about": ("Meistä", "Kiekkolokin tarina ja perustaja Reko Pohjamo: jääkiekkoura Suomessa, Itävallassa ja Saksassa sekä analytiikan opinnot.", fi_about),
         "pricing": ("Hinnat", "Kiekkolokin hinta: 290 € joukkue / kausi, perustajahinta 190 € kymmenelle ensimmäiselle joukkueelle.", fi_pricing),
         "pilot": ("Pilotti & yhteystiedot", "Ilmoita joukkueesi Kiekkolokin maksuttomaan kevään 2027 pilottiin.", fi_pilot),
         "privacy": ("Tietosuoja", "Kiekkolokin tietosuojaseloste.", fi_privacy),
