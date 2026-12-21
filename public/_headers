@@ -5,3 +5,5 @@
   X-Frame-Options: SAMEORIGIN
 /assets/*
   Cache-Control: public, max-age=604800
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

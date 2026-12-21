@@ -1,7 +1,7 @@
 # Kiekkoloki website
 
 Public website for Kiekkoloki: daily load and wellbeing check-ins for Finnish junior hockey teams.
-Plain HTML and CSS, no framework. Finnish pages at the root, English pages in `en/`.
+Plain HTML and CSS, no framework. Finnish pages in `public/`, English pages in `public/en/`. Only `public/` is published.
 
 ## Editing copy
 All text is in `build.py`. Lines marked `EDIT` are drafts for Reko to check.
@@ -20,14 +20,23 @@ Set `DRAFT = False` in `build.py` to remove the yellow preview banner before lau
 
 ## Brand
 - Navy `#12224D` primary, white secondary. Green / amber / red are reserved for player flags.
-- Font: Inter (self-hosted in `assets/fonts`, SIL Open Font License). No Google requests, no cookies.
-- Logo files in `assets/`: `logo-original.png`, `logo-badge.png`, `logo-navy.png`, `logo-white.png`,
+- Font: Inter (self-hosted in `public/assets/fonts`, SIL Open Font License). No Google requests, no cookies.
+- Logo files in `public/assets/`: `logo-original.png`, `logo-badge.png`, `logo-navy.png`, `logo-white.png`,
   `wordmark-*.png`, `puck-*.png`, square icon `icon.svg` + PNGs, `favicon.ico`.
 
 ## Forms
-`assets/site.js` posts form data as JSON to `FORM_ENDPOINT`. It is empty for now, so forms show a
-notice and a ready-made email instead of sending. Next step: a Cloudflare Pages Function that stores
-sign-ups in Supabase (EU) and emails info@kiekkoloki.fi.
+`public/assets/site.js` posts form data as JSON to `/api/lead`. The Worker in `src/index.js` checks it and
+stores it in the Supabase table `leads` (EU region). Create the table by running the SQL in
+`supabase/migrations/` in the Supabase SQL editor. No email is sent yet; sign-ups are read in Supabase.
+
+The Worker needs two secrets, set in Cloudflare under the Worker's Settings > Variables and Secrets.
+Never put them in this repository:
+- `SUPABASE_URL`: the project URL, `https://<project>.supabase.co`
+- `SUPABASE_SECRET_KEY`: a secret key (`sb_secret_...`)
+
+Run the tests with `node --test`.
 
 ## Hosting
-Cloudflare Pages, no build command, output directory `/`. The check-in app will live at `app.kiekkoloki.fi`.
+Cloudflare Workers with static assets, configured in `wrangler.jsonc`. Connected to GitHub: every push to
+`main` publishes the site. No build command; deploy command `npx wrangler deploy`.
+The check-in app will live at `app.kiekkoloki.fi`.

@@ -2,14 +2,14 @@
 """Builds the Kiekkoloki website into plain HTML files.
 
 Run:  python3 build.py
-Finnish pages go to the repository root, English pages to en/.
+Finnish pages go to public/, English pages to public/en/. Only public/ is published.
 All copy lives in this file; lines marked  # EDIT  are drafts for Reko to check.
 Set DRAFT = False to remove the yellow "draft" banner before going live.
 """
 from pathlib import Path
 
 DRAFT = True
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent / "public"
 EMAIL = "info@kiekkoloki.fi"          # EDIT: create in Google Workspace
 PRIVACY_EMAIL = "privacy@kiekkoloki.fi"
 SITE_URL = "https://kiekkoloki.fi"
@@ -27,13 +27,13 @@ NAV = {
 }
 UI = {
     "fi": {"cta": "Liity pilottiin", "menu": "Valikko", "skip": "Siirry sisältöön", "switch": "EN", "switch_label": "In English",
-           "draft": "Esikatselu: tekstit ovat luonnoksia, eikä lomake vielä lähetä tietoja.",
+           "draft": "Esikatselu: sivuston tekstit ovat vielä luonnoksia.",
            "tagline": "Pelaajan päivä kahdessa minuutissa.",
            "f_company": "Yritys", "f_info": "Tietoa", "f_contact": "Yhteystiedot",
            "f_privacy": "Tietosuoja", "f_app": "Sovellus (tulossa)", "f_rights": "Kaikki oikeudet pidätetään.",
            "f_made": "Tehty Suomessa juniorikiekolle."},
     "en": {"cta": "Join the pilot", "menu": "Menu", "skip": "Skip to content", "switch": "FI", "switch_label": "Suomeksi",
-           "draft": "Preview: copy is draft and the form does not send data yet.",
+           "draft": "Preview: the text on this site is still a draft.",
            "tagline": "A player's day in two minutes.",
            "f_company": "Company", "f_info": "Info", "f_contact": "Contact",
            "f_privacy": "Privacy", "f_app": "App (coming)", "f_rights": "All rights reserved.",
@@ -51,11 +51,15 @@ ICONS = {
 }
 
 
+def page_url(lang, key):
+    return SITE_URL + "/" + ("" if lang == "fi" else "en/") + ("" if key == "home" else PAGES[lang][key].replace(".html", ""))
+
+
 def page(lang, key, title, description, body):
     p = "" if lang == "fi" else "../"          # path prefix back to root
     other = "en" if lang == "fi" else "fi"
     other_href = (f"en/{PAGES['en'][key]}" if lang == "fi" else f"../{PAGES['fi'][key]}")
-    canonical = SITE_URL + "/" + ("" if lang == "fi" else "en/") + ("" if key == "home" else PAGES[lang][key].replace(".html", ""))
+    canonical = page_url(lang, key)
     u = UI[lang]
     nav = "".join(
         f'<li><a href="{PAGES[lang][k]}"{" aria-current=page" if k == key else ""}>{label}</a></li>'
@@ -882,6 +886,10 @@ def main():
         out.mkdir(exist_ok=True)
         for key, (title, desc, fn) in pages.items():
             (out / PAGES[lang][key]).write_text(page(lang, key, title, desc, fn()), encoding="utf-8")
+    urls = "".join(f"  <url><loc>{page_url(lang, key)}</loc></url>\n" for lang, pages in SITE.items() for key in pages)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",
+        encoding="utf-8")
     print("Built", sum(len(p) for p in SITE.values()), "pages")
 
 

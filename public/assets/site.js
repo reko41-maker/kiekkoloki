@@ -1,8 +1,8 @@
 // Kiekkoloki site script: mobile menu, photo lightbox + form handling.
-// Forms post JSON to FORM_ENDPOINT. Until a backend exists it stays empty,
-// and the form shows a notice plus a ready-made email instead of pretending to send.
+// Forms post JSON to FORM_ENDPOINT. If it is empty, the form shows a notice
+// plus a ready-made email instead of pretending to send.
 {
-  const FORM_ENDPOINT = ""; // e.g. "/api/lead" once the Cloudflare function is live
+  const FORM_ENDPOINT = "/api/lead"; // handled by src/index.js
 
   const btn = document.querySelector(".menu-btn");
   const links = document.getElementById("nav-links");
