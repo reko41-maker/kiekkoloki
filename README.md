@@ -29,10 +29,9 @@ Set `DRAFT = False` in `build.py` to remove the yellow preview banner before lau
 stores it in the Supabase table `leads` (EU region). Create the table by running the SQL in
 `supabase/migrations/` in the Supabase SQL editor. No email is sent yet; sign-ups are read in Supabase.
 
-The Worker needs two secrets, set in Cloudflare under the Worker's Settings > Variables and Secrets.
-Never put them in this repository:
-- `SUPABASE_URL`: the project URL, `https://<project>.supabase.co`
-- `SUPABASE_SECRET_KEY`: a secret key (`sb_secret_...`)
+The Worker needs one secret, `SUPABASE_SECRET_KEY`: a Supabase secret key (`sb_secret_...`). Set it in Cloudflare
+under the Worker's Settings > Variables and Secrets. Never put it in this repository. The project address
+`SUPABASE_URL` is in `wrangler.jsonc`.
 
 Run the tests with `node --test`.
 
